@@ -26,16 +26,9 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name }}
 
-      - name: Install Nix
-        uses: cachix/install-nix-action@v31
-
-      - name: Configure Devenv cache
-        uses: cachix/cachix-action@v16
+      - uses: jolars/setup-devenv@v1
         with:
-          name: devenv
-
-      - name: Install Devenv
-        run: nix profile add nixpkgs#devenv
+          input: devenv
 
       - name: Prepare image tags
         id: tags

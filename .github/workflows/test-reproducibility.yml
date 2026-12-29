@@ -16,16 +16,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Install Nix
-        uses: cachix/install-nix-action@v31
-
-      - name: Configure Devenv cache
-        uses: cachix/cachix-action@v16
+      - uses: jolars/setup-devenv@v1
         with:
-          name: devenv
-
-      - name: Install Devenv
-        run: nix profile add nixpkgs#devenv
+          input: devenv
 
       - name: Test reproducible environment
         run: devenv test --no-tui

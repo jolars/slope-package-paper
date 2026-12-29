@@ -33,9 +33,10 @@ extra-substituters = https://devenv.cachix.org https://cachix.cachix.org
 extra-trusted-public-keys = devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw= cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM="
 
 # The locked nixpkgs predates the CLI used with this project's devenv modules.
+devenv_rev=$(jq -er '.nodes.devenv.locked.rev' devenv.lock)
 devenv_profile="$bootstrap_dir/devenv"
 nix profile add --profile "$devenv_profile" \
-  github:cachix/devenv/b904dcb51fe48c30db250038241507f60752f222#devenv
+  "github:cachix/devenv/$devenv_rev#devenv"
 
 "$devenv_profile/bin/devenv" --no-tui shell -- \
   python code/export_computo_env.py
